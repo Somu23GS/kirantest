@@ -106,7 +106,7 @@
                         Mega Players Auction
                     </h1>
                     <p class="text-[11px] sm:text-xs text-amber-200/80 font-semibold mt-0.5">
-                        వేలం పాట • Prize: ₹1,00,000 • Team Purse: ₹1,000 • Admin: Kiran
+                        వేలం పాట • Prize: ₹3,000 • Admin: Kiran
                     </p>
                 </div>
             </div>
@@ -139,7 +139,6 @@
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span>Open WhatsApp</span>
                 </button>
-                <button onclick="toggleTeluguCommentary()" id="voiceToggleBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-fuchsia-500/40 text-fuchsia-300 text-xs transition" title="Telugu Female Commentary"><i class="fa-solid fa-microphone-lines"></i> తెలుగు</button>
                 <button onclick="toggleSound()" id="soundToggleBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 text-xs transition" title="Toggle Sound">
                     <i id="soundIcon" class="fa-solid fa-volume-high"></i>
                 </button>
@@ -265,37 +264,40 @@
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
 
+        <!-- Top 3 Captains Purse Overview -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4" id="captainsCardsContainer"></section>
+
         <!-- Center Arena: Live Auction Stage (Left) & Kiran's Player Pool (Right) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-            <!-- Left 7 Cols: Live Auction Stage & 30-Second Timer -->
+            <!-- Left 7 Cols: Live Auction Stage & 1-Minute Timer -->
             <div class="lg:col-span-7 space-y-5">
                 <div class="card-glass gold-border stadium-glow rounded-3xl p-5 sm:p-6 relative overflow-hidden">
                     <!-- Stage Top Bar -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
                         <div class="flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
-                            <span class="text-xs font-black uppercase tracking-wider text-amber-400">Live Auction Stage • 30 Sec Timer</span>
+                            <span class="text-xs font-black uppercase tracking-wider text-amber-400">Live Auction Stage • 1 Min Timer</span>
                             <span onclick="openViewersModal()" class="cursor-pointer ml-1 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-black inline-flex items-center gap-1">
                                 <i class="fa-solid fa-eye text-[10px]"></i> <span id="stageWatchingCount">1</span> Watching
                             </span>
                         </div>
                         <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
                             <input type="checkbox" id="autoResetTimerCheckbox" checked class="accent-amber-500 rounded">
-                            <span>Reset 00:30 on new bid</span>
+                            <span>Reset 01:00 on new bid</span>
                         </label>
                     </div>
 
-                    <!-- 30-Second Countdown Clock & Admin Draw Controls -->
+                    <!-- 1-Minute Countdown Clock & Admin Draw Controls -->
                     <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/85 border border-slate-800 rounded-2xl p-4">
                         <div class="flex items-center gap-4">
                             <div id="timerDisplayBox" class="w-24 h-20 rounded-2xl bg-slate-900 border-2 border-amber-400/50 flex flex-col items-center justify-center transition-all">
-                                <span id="timerText" class="text-3xl font-black tracking-tight text-amber-400">00:30</span>
-                                <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">30 SEC CLOCK</span>
+                                <span id="timerText" class="text-3xl font-black tracking-tight text-amber-400">01:00</span>
+                                <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">1 MIN CLOCK</span>
                             </div>
                             <div>
                                 <h3 class="text-sm font-extrabold text-white">Bidding Countdown</h3>
-                                <p class="text-xs text-slate-400">30s per player • Audio alert last 10s</p>
+                                <p class="text-xs text-slate-400">60s per player • Audio alert last 10s</p>
                                 <div id="adminTimerControls" class="flex items-center gap-1.5 mt-2">
                                     <button onclick="adminStartTimer()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1 transition">
                                         <i class="fa-solid fa-play"></i> Start
@@ -304,7 +306,7 @@
                                         <i class="fa-solid fa-pause"></i> Pause
                                     </button>
                                     <button onclick="adminResetTimer()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center gap-1 transition">
-                                        <i class="fa-solid fa-rotate-right"></i> 0:30
+                                        <i class="fa-solid fa-rotate-right"></i> 1:00
                                     </button>
                                 </div>
                             </div>
@@ -325,40 +327,19 @@
 
                     <!-- Active Player & Captain Bidding Panel -->
                     <div id="activeStageContent" class="mt-5"></div>
-
-                    <!-- Live Comedy Sticker Reactions -->
-                    <div class="mt-4 p-3 rounded-2xl bg-slate-950/80 border border-fuchsia-500/30">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-xs font-black uppercase tracking-wider text-fuchsia-300">😂 Live Comedy Stickers</span>
-                            <span class="text-[10px] text-slate-500">Tap to share with everyone</span>
-                        </div>
-                        <div class="flex flex-wrap gap-2" id="comedyStickerButtons">
-                            <button onclick="sendComedySticker('😂','LOL')" class="sticker-btn">😂</button>
-                            <button onclick="sendComedySticker('🤣','ROFL')" class="sticker-btn">🤣</button>
-                            <button onclick="sendComedySticker('😜','Funny')" class="sticker-btn">😜</button>
-                            <button onclick="sendComedySticker('🤪','Crazy')" class="sticker-btn">🤪</button>
-                            <button onclick="sendComedySticker('🤦','Aiyo')" class="sticker-btn">🤦</button>
-                            <button onclick="sendComedySticker('😎','Mass')" class="sticker-btn">😎</button>
-                            <button onclick="sendComedySticker('🥳','Super')" class="sticker-btn">🥳</button>
-                            <button onclick="sendComedySticker('💀','Dead')" class="sticker-btn">💀</button>
-                        </div>
-                        <div id="liveComedySticker" class="mt-3 min-h-12 flex items-center justify-center rounded-xl bg-fuchsia-950/30 border border-fuchsia-500/20 text-center">
-                            <span class="text-xs text-slate-500">No reactions yet</span>
-                        </div>
-                    </div>
                 </div>
             </div>
 
-            <!-- Admin-only player list: 35 players -->
-            <div class="lg:col-span-5 hidden" id="adminPlayerPoolPanel">
+            <!-- Right 5 Cols: Kiran (Admin) 31-Player Selection List -->
+            <div class="lg:col-span-5 hidden" id="adminPlayerPanel">
                 <div class="card-glass rounded-3xl p-5 border border-slate-800 flex flex-col h-full max-h-[780px]">
                     <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
                         <div>
                             <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                                 <i class="fa-solid fa-list-check text-amber-400"></i>
-                                <span>Admin Kiran: Player Selection (<span id="totalPlayersCount">35</span>)</span>
+                                <span>Admin Kiran: Player Selection (<span id="totalPlayersCount">42</span>)</span>
                             </h2>
-                            <p class="text-xs text-slate-400">Select player to send to Live Auction Stage</p>
+                            <p class="text-xs text-slate-400">BAT 8 • BOWL 11 • ALL ROUNDERS 23 = TOTAL 42</p>
                         </div>
                         <button onclick="promptResetAuction()" class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-800/60 text-red-300 text-xs font-bold transition" title="Reset All Data">
                             <i class="fa-solid fa-rotate-left"></i> Reset
@@ -394,14 +375,17 @@
 
                     <!-- Add Player Form -->
                     <div id="addPlayerForm" class="mt-3 p-3 rounded-xl bg-slate-900 border border-amber-400/30">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input type="text" id="newPlayerName" onkeydown="if(event.key==='Enter') addNewPlayer()" placeholder="Enter player name..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-                            <select id="newPlayerCategory" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-amber-300 font-bold"><option>BAT</option><option>BOWL</option><option>ALL</option><option>KIDS</option></select>
-                            <input type="url" id="newPlayerPhoto" placeholder="Player photo URL (optional)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-                            <div class="flex gap-2">
-                            <div class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-400 font-bold text-center">Base Price ₹0</div>
+                        <div class="flex gap-2">
+                            <input type="text" id="newPlayerName" onkeydown="if(event.key==='Enter') addNewPlayer()" placeholder="Enter player name..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                            <select id="newPlayerBasePrice" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-400 font-bold">
+                                <option value="0">₹0</option>
+                                <option value="50" selected>₹50</option>
+                                <option value="100">₹100</option>
+                                <option value="200">₹200</option>
+                                <option value="300">₹300</option>
+                                <option value="500">₹500</option>
+                            </select>
                             <button onclick="addNewPlayer()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">Save</button>
-                            </div>
                         </div>
                     </div>
 
@@ -418,9 +402,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Top 3 Captains Purse Overview moved below the main auction screen -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4" id="captainsCardsContainer"></section>
 
         <!-- Bottom Section: 3 Teams Bought Players Lists + Individual WhatsApp Share -->
         <section class="pt-2">
@@ -439,180 +420,48 @@
 
     </main>
 
+    <!-- Firebase SDKs for Online Multiplayer & Live Watching Counter -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        window.fbModules = { initializeApp, getAuth, signInAnonymously, signInWithCustomToken, getFirestore, doc, setDoc, onSnapshot, collection };
+        if (window.initFirebaseMultiplayer) {
+            window.initFirebaseMultiplayer();
+        }
+    </script>
+
     <script>
         // ==========================================
         // 1. TOURNAMENT DATA & PASSWORDS
         // ==========================================
         const INITIAL_PLAYERS = [
-    {
-        "name": "KARTHIK",
-        "category": "BAT"
-    },
-    {
-        "name": "UDAY",
-        "category": "BAT"
-    },
-    {
-        "name": "HEMANTH",
-        "category": "BAT"
-    },
-    {
-        "name": "JAYA KUMAR",
-        "category": "BAT"
-    },
-    {
-        "name": "DURGA",
-        "category": "BAT"
-    },
-    {
-        "name": "DEVANDRA",
-        "category": "BAT"
-    },
-    {
-        "name": "VISHNNU",
-        "category": "BAT"
-    },
-    {
-        "name": "SAI DURGA",
-        "category": "BAT"
-    },
-    {
-        "name": "MANOJ",
-        "category": "BOWL"
-    },
-    {
-        "name": "BHARATH OOMI",
-        "category": "BOWL"
-    },
-    {
-        "name": "DAYA",
-        "category": "BOWL"
-    },
-    {
-        "name": "UDAY KUMAR MARI",
-        "category": "BOWL"
-    },
-    {
-        "name": "JYOTHI KAREEM",
-        "category": "BOWL"
-    },
-    {
-        "name": "CHARAN",
-        "category": "BOWL"
-    },
-    {
-        "name": "NAVEEN",
-        "category": "BOWL"
-    },
-    {
-        "name": "SANDEEP",
-        "category": "BOWL"
-    },
-    {
-        "name": "BAVADEEP",
-        "category": "BOWL"
-    },
-    {
-        "name": "RAJU",
-        "category": "BOWL"
-    },
-    {
-        "name": "SURYA",
-        "category": "BOWL"
-    },
-    {
-        "name": "HIMESH",
-        "category": "ALL"
-    },
-    {
-        "name": "KIRAN KUMAR B",
-        "category": "ALL"
-    },
-    {
-        "name": "MAHESH",
-        "category": "ALL"
-    },
-    {
-        "name": "PRUDHVI",
-        "category": "ALL"
-    },
-    {
-        "name": "NABI",
-        "category": "ALL"
-    },
-    {
-        "name": "ROHITH",
-        "category": "ALL"
-    },
-    {
-        "name": "HARSHA",
-        "category": "ALL"
-    },
-    {
-        "name": "REETHU",
-        "category": "ALL"
-    },
-    {
-        "name": "KISHORE",
-        "category": "ALL"
-    },
-    {
-        "name": "GIRISH",
-        "category": "ALL"
-    },
-    {
-        "name": "TEJOVANTH",
-        "category": "ALL"
-    },
-    {
-        "name": "KIRAN M THALA",
-        "category": "ALL"
-    },
-    {
-        "name": "KIRAN KUMAR K",
-        "category": "ALL"
-    },
-    {
-        "name": "BALAJI",
-        "category": "ALL"
-    },
-    {
-        "name": "SHAREEF",
-        "category": "ALL"
-    },
-    {
-        "name": "AJITH",
-        "category": "ALL"
-    },
-    {
-        "name": "RANJITH",
-        "category": "ALL"
-    },
-    {
-        "name": "NAVEEN",
-        "category": "ALL"
-    },
-    {
-        "name": "SANJAY",
-        "category": "ALL"
-    },
-    {
-        "name": "BHARATH",
-        "category": "ALL"
-    },
-    {
-        "name": "VENU",
-        "category": "ALL"
-    },
-    {
-        "name": "REDDY",
-        "category": "ALL"
-    },
-    {
-        "name": "THULASI",
-        "category": "KIDS"
-    }
-];
+            {name:"Karthik", category:"BAT"}, {name:"Uday", category:"BAT"},
+            {name:"Hemanth", category:"BAT"}, {name:"Jaya Kumar", category:"BAT"},
+            {name:"Durga", category:"BAT"}, {name:"Devandra", category:"BAT"},
+            {name:"Vishnnu", category:"BAT"}, {name:"Sai Durga", category:"BAT"},
+
+            {name:"Manoj", category:"BOWL"}, {name:"Bharath Oomi", category:"BOWL"},
+            {name:"Daya", category:"BOWL"}, {name:"Uday Kumar Mari", category:"BOWL"},
+            {name:"Jyothi Kareem", category:"BOWL"}, {name:"Charan", category:"BOWL"},
+            {name:"Naveen", category:"BOWL"}, {name:"Sandeep", category:"BOWL"},
+            {name:"BAvadeep", category:"BOWL"}, {name:"Raju", category:"BOWL"},
+            {name:"Surya", category:"BOWL"},
+
+            {name:"Himesh", category:"ALL ROUNDER"}, {name:"Kiran Kumar B", category:"ALL ROUNDER"},
+            {name:"Mahesh", category:"ALL ROUNDER"}, {name:"Prudhvi", category:"ALL ROUNDER"},
+            {name:"Nabi", category:"ALL ROUNDER"}, {name:"Rohith", category:"ALL ROUNDER"},
+            {name:"Harsha", category:"ALL ROUNDER"}, {name:"Reethu", category:"ALL ROUNDER"},
+            {name:"Kishore", category:"ALL ROUNDER"}, {name:"Girish", category:"ALL ROUNDER"},
+            {name:"Tejovanth", category:"ALL ROUNDER"}, {name:"Kiran M Thala", category:"ALL ROUNDER"},
+            {name:"Kiran Kumar K", category:"ALL ROUNDER"}, {name:"Balaji", category:"ALL ROUNDER"},
+            {name:"Shareef", category:"ALL ROUNDER"}, {name:"Ajith", category:"ALL ROUNDER"},
+            {name:"Ranjith", category:"ALL ROUNDER"}, {name:"Naveen", category:"ALL ROUNDER"},
+            {name:"Sanjay", category:"ALL ROUNDER"}, {name:"Bharath", category:"ALL ROUNDER"},
+            {name:"Venu", category:"ALL ROUNDER"}, {name:"Reddy", category:"ALL ROUNDER"},
+            {name:"Loki", category:"ALL ROUNDER"}
+        ];
         const ADMIN_PASSWORD = '56';
 
         const CAPTAIN_PASSWORDS = {
@@ -673,9 +522,8 @@
             filterTab: 'available',
             soundEnabled: true,
             timerEndsAt: null,
-            timerRemaining: 30,
-            timerRunning: false,
-            comedySticker: null
+            timerRemaining: 60,
+            timerRunning: false
         };
 
         // Session state (per tab/device)
@@ -684,152 +532,230 @@
         let unlockedCaptainsInSession = { giri: false, kartik: false, sai: false };
 
         // Timer variables
-        let timeLeft = 30;
+        let timeLeft = 60;
         let timerInterval = null;
         let isTimerRunning = false;
 
-        // Google Sheets Live Auction backend (Apps Script Web App)
-        // Paste your deployed Apps Script URL below.
-        const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+        // Firebase references
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let roomUnsubscribe = null;
+        let presenceUnsubscribe = null;
+        let heartbeatInterval = null;
         let isApplyingRemoteUpdate = false;
-        let lastRemoteUpdatedAt = 0;
-        let pollTimer = null;
-        let isSheetReady = false;
 
         function createDefaultPlayers() {
             return INITIAL_PLAYERS.map((item, idx) => ({
-                id: 'p_' + (idx + 1), watchNum: idx + 1, name: item.name,
-                category: item.category, photo: '', basePrice: 0,
-                status: 'available', soldTo: null, soldPrice: 0
+                id: 'p_' + (idx + 1),
+                watchNum: idx + 1,
+                name: item.name,
+                category: item.category,
+                basePrice: 50,
+                status: 'available',
+                soldTo: null,
+                soldPrice: 0
             }));
         }
-        function ensurePlayerWatchNumbers(playersList) {
-            return playersList.map((p, idx) => ({ ...p, watchNum: p.watchNum || (idx + 1) }));
-        }
-        function loadState() { state.players = createDefaultPlayers(); }
 
-        function sheetConfigured() {
-            return GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') &&
-                   !GOOGLE_SCRIPT_URL.includes('PASTE_YOUR');
+        function ensurePlayerWatchNumbers(playersList) {
+            return playersList.map((p, idx) => ({
+                ...p,
+                watchNum: p.watchNum || (idx + 1)
+            }));
         }
-        function jsonpGet(params) {
-            return new Promise((resolve, reject) => {
-                const cb = 'gs_cb_' + Math.random().toString(36).slice(2);
-                const script = document.createElement('script');
-                const timeout = setTimeout(() => { cleanup(); reject(new Error('Google Sheets response timeout')); }, 12000);
-                function cleanup() { clearTimeout(timeout); delete window[cb]; script.remove(); }
-                window[cb] = data => { cleanup(); resolve(data); };
-                const query = new URLSearchParams({ ...params, callback: cb, _t: Date.now() });
-                script.onerror = () => { cleanup(); reject(new Error('Google Sheets connection failed')); };
-                script.src = GOOGLE_SCRIPT_URL + '?' + query.toString();
-                document.head.appendChild(script);
-            });
+
+        function getResolvedAppId() {
+            const rawId = typeof window.__app_id !== 'undefined' ? window.__app_id : (typeof __app_id !== 'undefined' ? __app_id : 'mega-players-auction');
+            return String(rawId).replace(/[^a-zA-Z0-9_-]/g, '_') || 'mega-players-auction';
         }
-        async function sheetPost(payload) {
-            // no-cors is intentional: Apps Script accepts this simple text/plain POST.
-            await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST', mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            });
+
+        function loadState() {
+            state.players = createDefaultPlayers();
         }
+
         async function saveState() {
-            if (!isSheetReady || isApplyingRemoteUpdate || !sheetConfigured()) return;
+            if (!db || !currentUser || isApplyingRemoteUpdate) return;
             try {
-                const updatedAt = Date.now();
-                lastRemoteUpdatedAt = Math.max(lastRemoteUpdatedAt, updatedAt);
-                await sheetPost({
-                    action: 'save', room: currentRoomCode,
-                    state: {
-                        captains: state.captains, players: state.players,
-                        activePlayerId: state.activePlayerId, currentBid: state.currentBid,
-                        highestBidderId: state.highestBidderId, bidHistory: state.bidHistory,
-                        timerEndTime: state.timerEndTime || null, timerRemaining: timeLeft,
-                        timerRunning: isTimerRunning,
-                        comedySticker: state.comedySticker || null
-                    }, updatedAt
-                });
-                updateConnectionStatus('GOOGLE SHEETS LIVE • ' + currentRoomCode, true);
+                const appId = getResolvedAppId();
+                const { doc, setDoc } = window.fbModules;
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'auction_rooms', currentRoomCode);
+                await setDoc(roomRef, {
+                    captains: state.captains,
+                    players: state.players,
+                    activePlayerId: state.activePlayerId,
+                    currentBid: state.currentBid,
+                    highestBidderId: state.highestBidderId,
+                    bidHistory: state.bidHistory,
+                    timerEndTime: state.timerEndTime || null,
+                    timerRemaining: timeLeft,
+                    timerRunning: isTimerRunning,
+                    updatedAt: Date.now()
+                }, { merge: true });
             } catch (e) {
-                console.error('Google Sheets save error:', e);
-                updateConnectionStatus('Sheets Save Error • Check URL', false);
+                console.error("Online sync save error:", e);
+                updateConnectionStatus("Sync Write Error: " + e.message, false);
             }
         }
-        function applySheetState(data) {
-            if (!data || !data.state || Number(data.updatedAt || 0) <= lastRemoteUpdatedAt) return;
-            isApplyingRemoteUpdate = true;
-            const d = data.state;
-            if (d.captains) state.captains = d.captains;
-            if (d.players) state.players = ensurePlayerWatchNumbers(d.players);
-            state.activePlayerId = d.activePlayerId || null;
-            state.currentBid = Number(d.currentBid || 0);
-            state.highestBidderId = d.highestBidderId || null;
-            state.bidHistory = d.bidHistory || [];
-            if (d.comedySticker) state.comedySticker = d.comedySticker;
-            const endTs = d.timerEndTime || null;
-            if (d.timerRunning && endTs) {
-                state.timerEndTime = endTs;
-                timeLeft = Math.max(0, Math.ceil((endTs - Date.now()) / 1000));
-                if (timeLeft > 0 && !isTimerRunning) startTimer(true);
-                else if (timeLeft <= 0) pauseTimer(true);
-            } else {
-                state.timerEndTime = null;
-                if (isTimerRunning) pauseTimer(true);
-                timeLeft = typeof d.timerRemaining === 'number' ? d.timerRemaining : 30;
-            }
-            lastRemoteUpdatedAt = Number(data.updatedAt || Date.now());
-            renderAll();
-            isApplyingRemoteUpdate = false;
-        }
-        async function pollSheetRoom() {
-            if (!sheetConfigured()) return;
+
+        // ==========================================
+        // 1B. FIREBASE MULTIPLAYER & LIVE WATCHING PRESENCE
+        // ==========================================
+        window.initFirebaseMultiplayer = async function() {
             try {
-                const data = await jsonpGet({ action: 'get', room: currentRoomCode });
-                if (data && data.ok && data.exists) {
-                    applySheetState(data);
-                } else if (data && data.ok && !data.exists && lastRemoteUpdatedAt === 0) {
-                    isSheetReady = true;
-                    await saveState();
+                const rawConfig = typeof window.__firebase_config !== 'undefined' ? window.__firebase_config : (typeof __firebase_config !== 'undefined' ? __firebase_config : null);
+                if (!rawConfig || !window.fbModules) {
+                    updateConnectionStatus("Offline / Local Only (Open inside shared preview link)", false);
+                    return;
                 }
-                updateConnectionStatus('GOOGLE SHEETS LIVE • ' + currentRoomCode, true);
-            } catch (e) {
-                console.error('Google Sheets read error:', e);
-                updateConnectionStatus('Sheets Offline • Check Apps Script URL', false);
+                const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+                const { initializeApp, getAuth, signInAnonymously, signInWithCustomToken, getFirestore } = window.fbModules;
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                const customToken = typeof window.__initial_auth_token !== 'undefined' ? window.__initial_auth_token : (typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null);
+                if (customToken) {
+                    await signInWithCustomToken(auth, customToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) {
+                    updateConnectionStatus("Auth Failed • Offline", false);
+                    return;
+                }
+                updateConnectionStatus(`LIVE SYNC • Room: ${currentRoomCode}`, true);
+                subscribeToRoom(currentRoomCode);
+            } catch (err) {
+                console.error("Firebase init failed:", err);
+                updateConnectionStatus("Connection Error: " + (err.message || "Offline"), false);
             }
-        }
-        window.initGoogleSheetsLive = async function() {
-            if (!sheetConfigured()) {
-                updateConnectionStatus('Setup Required • Add Google Apps Script URL', false);
-                return;
-            }
-            document.getElementById('headerRoomCode').textContent = currentRoomCode;
-            document.getElementById('roomCodeInput').value = currentRoomCode;
-            isSheetReady = true;
-            await pollSheetRoom();
-            if (pollTimer) clearInterval(pollTimer);
-            pollTimer = setInterval(pollSheetRoom, 2500);
-            // Lightweight local presence display; Google Sheet stores auction state.
-            onlineViewers[SESSION_ID] = { sessionId: SESSION_ID, name: myViewerName, role: 'Watching', lastSeen: Date.now() };
-            renderWatchingCountAndList();
         };
-        function subscribeToRoom(roomCode) {
-            currentRoomCode = roomCode;
-            lastRemoteUpdatedAt = 0;
-            isSheetReady = true;
-            document.getElementById('headerRoomCode').textContent = roomCode;
-            document.getElementById('roomCodeInput').value = roomCode;
-            pollSheetRoom();
-        }
+
         function updateConnectionStatus(msg, isConnected) {
             const statusEl = document.getElementById('firebaseConnectionStatus');
             const iconEl = document.getElementById('onlineStatusIcon');
             const badgeEl = document.getElementById('headerSyncBadge');
-            if (statusEl) { statusEl.textContent = msg; statusEl.className = isConnected ? 'text-xs text-emerald-400 font-semibold' : 'text-xs text-red-400 font-semibold'; }
-            if (iconEl) iconEl.className = isConnected ? 'fa-solid fa-wifi text-emerald-400' : 'fa-solid fa-triangle-exclamation text-red-400';
-            if (badgeEl) {
-                badgeEl.textContent = isConnected ? 'SHEETS LIVE' : 'OFFLINE';
-                badgeEl.className = isConnected ? 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase' : 'px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40 text-[10px] font-black uppercase';
+            if (statusEl) {
+                statusEl.textContent = msg;
+                statusEl.className = isConnected ? "text-xs text-emerald-400 font-semibold" : "text-xs text-red-400 font-semibold";
             }
+            if (iconEl) {
+                iconEl.className = isConnected ? "fa-solid fa-wifi text-emerald-400" : "fa-solid fa-triangle-exclamation text-red-400";
+            }
+            if (badgeEl) {
+                badgeEl.textContent = isConnected ? "LIVE SYNC" : "OFFLINE";
+                badgeEl.className = isConnected
+                    ? "px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase"
+                    : "px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40 text-[10px] font-black uppercase";
+            }
+        }
+
+        function subscribeToRoom(roomCode) {
+            if (!db || !currentUser || !window.fbModules) return;
+            const appId = getResolvedAppId();
+            const { doc, setDoc, onSnapshot, collection } = window.fbModules;
+
+            if (roomUnsubscribe) roomUnsubscribe();
+            if (presenceUnsubscribe) presenceUnsubscribe();
+            if (heartbeatInterval) clearInterval(heartbeatInterval);
+
+            document.getElementById('headerRoomCode').textContent = roomCode;
+            document.getElementById('roomCodeInput').value = roomCode;
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'auction_rooms', roomCode);
+            roomUnsubscribe = onSnapshot(roomRef, async (snap) => {
+                updateConnectionStatus(`LIVE SYNC • Room: ${roomCode}`, true);
+                if (!snap.exists()) {
+                    await saveState();
+                    return;
+                }
+                const data = snap.data();
+                isApplyingRemoteUpdate = true;
+                if (data.captains) state.captains = data.captains;
+                if (data.players) {
+                    const oldByName = new Map(data.players.map(p => [String(p.name || '').toLowerCase(), p]));
+                    state.players = INITIAL_PLAYERS.map((item, idx) => {
+                        const old = oldByName.get(item.name.toLowerCase());
+                        return old ? { ...old, category: item.category, watchNum: idx + 1 } : {
+                            id: 'p_' + (idx + 1), watchNum: idx + 1, name: item.name,
+                            category: item.category, basePrice: 50, status: 'available',
+                            soldTo: null, soldPrice: 0
+                        };
+                    });
+                }
+                state.activePlayerId = data.activePlayerId || null;
+                state.currentBid = data.currentBid || 0;
+                state.highestBidderId = data.highestBidderId || null;
+                state.bidHistory = data.bidHistory || [];
+
+                const endTs = data.timerEndTime || data.timerEndsAt || null;
+                if (data.timerRunning && endTs) {
+                    state.timerEndTime = endTs;
+                    const remaining = Math.max(0, Math.ceil((endTs - Date.now()) / 1000));
+                    timeLeft = remaining;
+                    if (remaining > 0 && !isTimerRunning) {
+                        startTimer(true);
+                    } else if (remaining <= 0) {
+                        pauseTimer(true);
+                    }
+                } else {
+                    state.timerEndTime = null;
+                    pauseTimer(true);
+                    timeLeft = typeof data.timerRemaining === 'number' ? data.timerRemaining : 60;
+                }
+
+                renderAll();
+                isApplyingRemoteUpdate = false;
+            }, (err) => {
+                console.error("Room snapshot error:", err);
+                updateConnectionStatus("Sync Disconnected: " + err.message, false);
+            });
+
+            // Live Watching Presence Subcollection: artifacts/{appId}/public/data/auction_rooms/{roomCode}/viewers/{viewerId}
+            const viewersCol = collection(db, 'artifacts', appId, 'public', 'data', 'auction_rooms', roomCode, 'viewers');
+            const sendHeartbeat = async () => {
+                if (!db || !currentUser) return;
+                try {
+                    const roleLabel = isAdminUnlocked ? 'Admin (Kiran)' :
+                        (['giri', 'kartik', 'sai'].includes(currentRole) ? `Captain ${currentRole.toUpperCase()}` : 'Watching');
+                    await setDoc(doc(viewersCol, SESSION_ID), {
+                        sessionId: SESSION_ID,
+                        name: myViewerName,
+                        role: roleLabel,
+                        lastSeen: Date.now()
+                    });
+                } catch (e) {
+                    console.error("Heartbeat error:", e);
+                }
+            };
+
+            sendHeartbeat();
+            heartbeatInterval = setInterval(sendHeartbeat, 10000);
+
+            presenceUnsubscribe = onSnapshot(viewersCol, (snapshot) => {
+                const now = Date.now();
+                const activeMap = {};
+                snapshot.forEach((docSnap) => {
+                    const d = docSnap.data();
+                    if (d && (now - (d.lastSeen || 0) < 45000)) {
+                        activeMap[d.sessionId] = d;
+                    }
+                });
+                if (!activeMap[SESSION_ID]) {
+                    activeMap[SESSION_ID] = {
+                        sessionId: SESSION_ID,
+                        name: myViewerName,
+                        role: isAdminUnlocked ? 'Admin (Kiran)' : 'Watching',
+                        lastSeen: now
+                    };
+                }
+                onlineViewers = activeMap;
+                renderWatchingCountAndList();
+            }, (err) => {
+                console.error("Presence snapshot error:", err);
+            });
         }
 
         function renderWatchingCountAndList() {
@@ -899,6 +825,18 @@
             renderWatchingCountAndList();
             showToast(`Display name updated to "${myViewerName}"`, "success");
 
+            if (db && currentUser && window.fbModules) {
+                const appId = getResolvedAppId();
+                const { doc, setDoc } = window.fbModules;
+                const roleLabel = isAdminUnlocked ? 'Admin (Kiran)' :
+                    (['giri', 'kartik', 'sai'].includes(currentRole) ? `Captain ${currentRole.toUpperCase()}` : 'Watching');
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'auction_rooms', currentRoomCode, 'viewers', SESSION_ID), {
+                    sessionId: SESSION_ID,
+                    name: myViewerName,
+                    role: roleLabel,
+                    lastSeen: Date.now()
+                });
+            }
         }
 
         function openRoomModal() {
@@ -936,7 +874,7 @@
             shareUrl.searchParams.set('room', currentRoomCode);
             return `🏏 *LIVE MEGA PLAYERS AUCTION - JOIN ONLINE!* 🔥\n\n` +
                    `👑 Captains: *Giri, Kartik, Sai*\n` +
-                   `💰 Prize: *₹1,00,000* | Team Purse: *₹1,000* each\n` +
+                   `💰 Prize: *₹3,000* | Purse: *₹1,000* per team\n` +
                    `🔑 *Live Room Code:* ${currentRoomCode}\n` +
                    `👀 Join live & watch bidding in real time:\n${shareUrl.toString()}`;
         }
@@ -963,7 +901,7 @@
         }
 
         // ==========================================
-        // 4. 30-SECOND SYNCHRONIZED TIMER LOGIC
+        // 4. 1-MINUTE (60s) SYNCHRONIZED TIMER LOGIC
         // ==========================================
         function adminStartTimer() {
             requireAdmin(() => startTimer(false));
@@ -996,7 +934,7 @@
 
         function startTimer(fromRemote = false) {
             if (isTimerRunning) return;
-            if (timeLeft <= 0) timeLeft = 30;
+            if (timeLeft <= 0) timeLeft = 60;
             isTimerRunning = true;
             if (!fromRemote) {
                 state.timerRunning = true;
@@ -1019,8 +957,7 @@
                 if (timeLeft <= 0) {
                     pauseTimer(fromRemote);
                     playSound('timeup');
-                    speakTelugu("సమయం ముగిసింది. ముప్పై సెకన్లు పూర్తయ్యాయి.");
-                    showToast("⏰ 30 Seconds Time Up! Admin Kiran can mark SOLD or UNSOLD.", "error");
+                    showToast("⏰ 1 Minute Time Up! Admin Kiran can mark SOLD or UNSOLD.", "error");
                 }
             }, 1000);
         }
@@ -1039,50 +976,17 @@
 
         function resetTimer(autoStart = false) {
             pauseTimer(true);
-            timeLeft = 30;
+            timeLeft = 60;
             updateTimerDisplay();
             if (autoStart) {
                 startTimer(false);
             } else {
                 state.timerRunning = false;
                 state.timerEndTime = null;
-                state.timerRemaining = 30;
+                state.timerRemaining = 60;
                 saveState();
             }
         }
-
-        // ==========================================
-        // Telugu female auction commentary (uses device/browser speech voices)
-        let teluguCommentaryEnabled = true;
-        let teluguFemaleVoice = null;
-        function findTeluguFemaleVoice() {
-            if (!('speechSynthesis' in window)) return null;
-            const voices = window.speechSynthesis.getVoices();
-            const telugu = voices.filter(v => /^te(-|_)?/i.test(v.lang) || /telugu/i.test(v.name));
-            return telugu.find(v => /female|woman|lekha|heera|swara/i.test(v.name)) || telugu[0] || null;
-        }
-        function toggleTeluguCommentary() {
-            teluguCommentaryEnabled = !teluguCommentaryEnabled;
-            const btn = document.getElementById('voiceToggleBtn');
-            if (btn) btn.innerHTML = teluguCommentaryEnabled ? '<i class="fa-solid fa-microphone-lines"></i> తెలుగు ON' : '<i class="fa-solid fa-microphone-slash"></i> తెలుగు OFF';
-            if (teluguCommentaryEnabled) speakTelugu('తెలుగు మహిళా కామెంటరీ ప్రారంభమైంది. వేలం పాటకు స్వాగతం.');
-            else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        }
-        function speakTelugu(message) {
-            if (!teluguCommentaryEnabled || !('speechSynthesis' in window)) return;
-            try {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(message);
-                utterance.lang = 'te-IN';
-                utterance.rate = 0.92;
-                utterance.pitch = 1.12;
-                utterance.volume = 1;
-                teluguFemaleVoice = findTeluguFemaleVoice();
-                if (teluguFemaleVoice) utterance.voice = teluguFemaleVoice;
-                window.speechSynthesis.speak(utterance);
-            } catch (e) { console.warn('Telugu voice unavailable', e); }
-        }
-        if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => { teluguFemaleVoice = findTeluguFemaleVoice(); };
 
         // ==========================================
         // 2. WEB AUDIO API SOUND EFFECTS (No External Files)
@@ -1282,6 +1186,53 @@
         // ==========================================
         // 5. ADMIN SELECTION & CAPTAIN BIDDING FLOW
         // ==========================================
+        let lastVoicePlayerId = null;
+        let teluguFemaleVoice = null;
+
+        function findTeluguFemaleVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const teluguVoices = voices.filter(v => /^te(-|_)/i.test(v.lang) || /telugu/i.test(v.name));
+            // Prefer a female-sounding Telugu voice when the device/browser provides one.
+            return teluguVoices.find(v => /female|woman|heera|kalpana|lekha|swara|priya/i.test(v.name))
+                || teluguVoices[0]
+                || voices.find(v => /female|woman/i.test(v.name) && /^en/i.test(v.lang))
+                || null;
+        }
+
+        if ('speechSynthesis' in window) {
+            teluguFemaleVoice = findTeluguFemaleVoice();
+            window.speechSynthesis.onvoiceschanged = () => {
+                teluguFemaleVoice = findTeluguFemaleVoice();
+            };
+        }
+
+        function speakTeluguCommentary(message) {
+            if (!('speechSynthesis' in window) || !message) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(message);
+                teluguFemaleVoice = teluguFemaleVoice || findTeluguFemaleVoice();
+                if (teluguFemaleVoice) {
+                    utterance.voice = teluguFemaleVoice;
+                    utterance.lang = teluguFemaleVoice.lang || 'te-IN';
+                } else {
+                    utterance.lang = 'te-IN';
+                }
+                utterance.rate = 0.88;
+                utterance.pitch = 1.18;
+                utterance.volume = 1;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                console.warn("Telugu voice commentary unavailable", e);
+            }
+        }
+
+        function announceAuctionPlayer(player) {
+            if (!player) return;
+            speakTeluguCommentary("ఇప్పుడు వేలం పాటకు వస్తున్న ఆటగాడు " + player.name + ". బేస్ ప్రైస్ " + player.basePrice + " రూపాయలు. కెప్టెన్లు బిడ్డింగ్ ప్రారంభించండి.");
+        }
+
         function selectPlayerForAuction(playerId) {
             requireAdmin(() => {
                 const player = state.players.find(p => p.id === playerId);
@@ -1293,7 +1244,7 @@
                 }
 
                 state.activePlayerId = player.id;
-                state.currentBid = 0;
+                state.currentBid = player.basePrice;
                 state.highestBidderId = null;
                 state.bidHistory = [];
 
@@ -1301,7 +1252,6 @@
                 resetTimer(true);
                 renderAll();
                 showToast(`Kiran selected "${player.name}" (Base: ₹${player.basePrice})`, "info");
-                speakTelugu(`తదుపరి ఆటగాడు ${player.name}. బేస్ ప్రైస్ సున్నా రూపాయలు. బిడ్డింగ్ ప్రారంభించండి.`);
             });
         }
 
@@ -1364,12 +1314,18 @@
             const captain = state.captains.find(c => c.id === captainId);
             const player = state.players.find(p => p.id === state.activePlayerId);
             if (!captain || !player) return;
-            if (![1, 5, 10].includes(Number(incrementAmount))) {
-                showToast("Choose a bid increment of ₹1, ₹5 or ₹10.", "error");
-                return;
+
+            let newBid = 0;
+            if (state.highestBidderId === null) {
+                newBid = state.currentBid + incrementAmount;
+            } else {
+                if (incrementAmount === 0) {
+                    showToast("Opening bid already placed! Choose +₹10, +₹20, +₹50, or +₹100.", "error");
+                    return;
+                }
+                newBid = state.currentBid + incrementAmount;
             }
 
-            const newBid = Number(state.currentBid || 0) + Number(incrementAmount);
             if (newBid > captain.purse) {
                 showToast(`Insufficient purse! Captain ${captain.name} has only ₹${captain.purse} left.`, "error");
                 return;
@@ -1377,10 +1333,13 @@
 
             state.currentBid = newBid;
             state.highestBidderId = captain.id;
-            state.bidHistory.unshift({ captainName: captain.name, amount: newBid });
+            state.bidHistory.unshift({
+                captainName: captain.name,
+                amount: newBid
+            });
 
+            speakTeluguCommentary("కెప్టెన్ " + captain.name + " " + newBid + " రూపాయలకు బిడ్ చేశారు. ఇంకెవరైనా ఎక్కువ బిడ్ చేస్తారా?");
             playSound('bid');
-            speakTelugu(`కెప్టెన్ ${captain.name} బిడ్ వేశారు. ప్రస్తుత బిడ్ ${newBid} రూపాయలు.`);
             if (document.getElementById('autoResetTimerCheckbox').checked) {
                 resetTimer(true);
             } else if (!isTimerRunning) {
@@ -1394,7 +1353,7 @@
         function handleCustomBid(captainId) {
             const input = document.getElementById('customBidInput');
             const val = parseInt(input.value, 10);
-            if (isNaN(val) || val <= state.currentBid) {
+            if (isNaN(val) || val < 0) {
                 showToast("Enter a valid bid amount!", "error");
                 return;
             }
@@ -1402,11 +1361,11 @@
             const cap = state.captains.find(c => c.id === captainId);
             if (!cap) return;
 
-            if (state.highestBidderId === null && val <= state.currentBid) {
-                showToast(`Bid must be higher than the current bid (₹${state.currentBid})`, "error");
+            if (state.highestBidderId === null && val < state.currentBid) {
+                showToast(`Bid must be at least Base Price (₹${state.currentBid})`, "error");
                 return;
             }
-            if (val <= state.currentBid) {
+            if (state.highestBidderId !== null && val <= state.currentBid) {
                 showToast(`New bid must be higher than ₹${state.currentBid}`, "error");
                 return;
             }
@@ -1420,6 +1379,7 @@
                 state.highestBidderId = cap.id;
                 state.bidHistory.unshift({ captainName: cap.name, amount: val });
                 input.value = '';
+                speakTeluguCommentary("కెప్టెన్ " + cap.name + " " + val + " రూపాయలకు బిడ్ చేశారు. ఇంకెవరైనా ఎక్కువ బిడ్ చేస్తారా?");
                 playSound('bid');
                 if (document.getElementById('autoResetTimerCheckbox').checked) resetTimer(true);
                 saveState();
@@ -1459,8 +1419,8 @@
                 player.soldTo = captain.id;
                 player.soldPrice = state.currentBid;
 
+                speakTeluguCommentary("సోల్డ్! " + player.name + " కెప్టెన్ " + captain.name + " జట్టుకు " + state.currentBid + " రూపాయలకు అమ్ముడయ్యారు. శుభాకాంక్షలు!");
                 playSound('sold');
-                speakTelugu(`సోల్డ్! ${player.name}, కెప్టెన్ ${captain.name} కు ${state.currentBid} రూపాయలకు అమ్ముడయ్యారు.`);
                 pauseTimer(false);
                 showToast(`🔨 SOLD! ${player.name} added to Captain ${captain.name}'s squad for ₹${state.currentBid}!`, "success");
 
@@ -1484,8 +1444,8 @@
                 player.soldTo = null;
                 player.soldPrice = 0;
 
+                speakTeluguCommentary(player.name + " అమ్ముడుపోలేదు. ఈ ఆటగాడు అన్ సోల్డ్.");
                 playSound('unsold');
-                speakTelugu(`${player.name} అమ్ముడుపోలేదు. అన్ సోల్డ్.`);
                 pauseTimer(false);
                 showToast(`${player.name} marked UNSOLD (Can re-auction at ₹0 later).`, "info");
 
@@ -1527,7 +1487,7 @@
                 player.basePrice = parseInt(newPrice, 10);
 
                 if (state.activePlayerId === playerId && state.highestBidderId === null) {
-                    state.currentBid = 0;
+                    state.currentBid = player.basePrice;
                 }
                 saveState();
                 renderAll();
@@ -1553,6 +1513,7 @@
         function addNewPlayer() {
             requireAdmin(() => {
                 const nameInput = document.getElementById('newPlayerName');
+                const priceSelect = document.getElementById('newPlayerBasePrice');
                 const name = nameInput.value.trim();
                 if (!name) {
                     showToast("Enter player name first.", "error");
@@ -1573,43 +1534,16 @@
                     id: 'p_' + Date.now(),
                     watchNum: newWatchNum,
                     name: name,
-                    category: document.getElementById('newPlayerCategory').value,
-                    photo: document.getElementById('newPlayerPhoto').value.trim(),
-                    basePrice: 0,
+                    basePrice: parseInt(priceSelect.value, 10) || 0,
                     status: 'available',
                     soldTo: null,
                     soldPrice: 0
                 });
                 nameInput.value = '';
-                document.getElementById('newPlayerPhoto').value = '';
-                document.getElementById('newPlayerCategory').value = 'BAT';
                 state.filterTab = 'available';
                 saveState();
                 renderAll();
                 showToast(`Added #${newWatchNum} "${name}" to Watching List!`, "success");
-            });
-        }
-
-        function editPlayerDetails(playerId) {
-            requireAdmin(() => {
-                const player = state.players.find(p => p.id === playerId);
-                if (!player) return;
-                const nextName = prompt('Player name:', player.name);
-                if (nextName === null) return;
-                const cleanName = nextName.trim();
-                if (!cleanName) { showToast('Player name cannot be empty.', 'error'); return; }
-                const nextCategory = prompt('Category (BAT / BOWL / ALL / KIDS):', player.category || 'ALL');
-                if (nextCategory === null) return;
-                const category = nextCategory.trim().toUpperCase();
-                if (!['BAT','BOWL','ALL','KIDS'].includes(category)) { showToast('Use BAT, BOWL, ALL or KIDS.', 'error'); return; }
-                const nextPhoto = prompt('Player photo URL (leave blank to remove):', player.photo || '');
-                if (nextPhoto === null) return;
-                player.name = cleanName;
-                player.category = category;
-                player.photo = nextPhoto.trim();
-                saveState();
-                renderAll();
-                showToast('Player details updated.', 'success');
             });
         }
 
@@ -1653,10 +1587,10 @@
             requireAdmin(() => {
                 showConfirm(
                     "Reset Entire Auction?",
-                    "This will reset all purses back to ₹1,000 for Giri, Kartik, and Sai and move all players back to the Available list.",
+                    "This will reset all purses back to ₹1,000 for Giri, Kartik, and Sai and move all 42 players back to Watching List.",
                     () => {
                         pauseTimer(true);
-                        timeLeft = 30;
+                        timeLeft = 60;
                         state = {
                             captains: JSON.parse(JSON.stringify(INITIAL_CAPTAINS)),
                             players: createDefaultPlayers(),
@@ -1667,7 +1601,7 @@
                             filterTab: 'available',
                             soundEnabled: state.soundEnabled,
                             timerEndTime: null,
-                            timerRemaining: 30,
+                            timerRemaining: 60,
                             timerRunning: false
                         };
                         saveState();
@@ -1683,7 +1617,7 @@
         // ==========================================
         function buildAllTeamsSummaryText() {
             let text = `🏏 *MEGA PLAYERS AUCTION - CRICKET TOURNAMENT* 🏆\n`;
-            text += `💰 *Total Prize:* ₹1,00,000 | *Team Purse:* ₹1,000 each\n`;
+            text += `💰 *Total Prize:* ₹3,000 | *Team Purse:* ₹1,000\n`;
             text += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
             state.captains.forEach(cap => {
@@ -1878,7 +1812,7 @@
                         </div>
                         <h3 class="text-lg font-black text-white">Waiting for Admin Kiran to Select Player</h3>
                         <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mt-1">
-                            Kiran can click <strong class="text-amber-400">"Random Player"</strong> or click <strong class="text-amber-400">"Select"</strong> on any player in the list to start the 30-second auction!
+                            Kiran can click <strong class="text-amber-400">"Random Player"</strong> or click <strong class="text-amber-400">"Select"</strong> on any player in the list to start the 1-minute auction!
                         </p>
                         <p class="text-xs text-slate-500 mt-2">Available Players Left: <strong class="text-slate-300">${availCount}</strong></p>
                     </div>
@@ -1905,7 +1839,7 @@
                                 <label class="inline-flex items-center gap-1 text-slate-400">
                                     Edit Base:
                                     <select onchange="updatePlayerBasePrice('${activePlayer.id}', this.value)" class="bg-slate-800 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-amber-300 font-bold">
-                                        ${[0].map(val => `<option value="${val}" ${activePlayer.basePrice === val ? 'selected' : '' }>₹${val}</option>`).join('')}
+                                        ${[0, 50, 100, 200, 300, 500].map(val => `<option value="${val}" ${activePlayer.basePrice === val ? 'selected' : ''}>₹${val}</option>`).join('')}
                                     </select>
                                 </label>
                             </div>
@@ -1934,20 +1868,41 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             ${state.captains.map(cap => {
-                                const canAfford1 = cap.purse >= (state.currentBid + 1);
-                                const canAfford5 = cap.purse >= (state.currentBid + 5);
+                                const isFirstBid = state.highestBidderId === null;
+                                const canAffordBase = cap.purse >= state.currentBid;
                                 const canAfford10 = cap.purse >= (state.currentBid + 10);
+                                const canAfford20 = cap.purse >= (state.currentBid + 20);
+                                const canAfford50 = cap.purse >= (state.currentBid + 50);
+                                const canAfford100 = cap.purse >= (state.currentBid + 100);
                                 const isLockedForOtherRole = (['giri', 'kartik', 'sai'].includes(currentRole) && currentRole !== cap.id);
+
                                 return `
                                     <div class="bg-slate-950/95 border ${state.highestBidderId === cap.id ? 'border-amber-400' : 'border-slate-800'} rounded-xl p-3 ${isLockedForOtherRole ? 'opacity-45' : ''}">
                                         <div class="flex items-center justify-between mb-2">
-                                            <span class="font-black text-sm text-white">${cap.name}</span>
+                                            <span class="font-black text-sm text-white flex items-center gap-1">
+                                                ${cap.name}
+                                            </span>
                                             <span class="text-xs font-bold text-amber-400">₹${cap.purse}</span>
                                         </div>
-                                        <div class="grid grid-cols-3 gap-1.5">
-                                            <button onclick="handleCaptainBidClick('${cap.id}', 1)" ${!canAfford1 || isLockedForOtherRole ? 'disabled' : ''} class="py-2 px-1 rounded-lg font-black text-xs ${canAfford1 && !isLockedForOtherRole ? cap.btnClass : 'bg-slate-800 text-slate-600 cursor-not-allowed'}">+₹1</button>
-                                            <button onclick="handleCaptainBidClick('${cap.id}', 5)" ${!canAfford5 || isLockedForOtherRole ? 'disabled' : ''} class="py-2 px-1 rounded-lg font-black text-xs ${canAfford5 && !isLockedForOtherRole ? cap.btnClass : 'bg-slate-800 text-slate-600 cursor-not-allowed'}">+₹5</button>
-                                            <button onclick="handleCaptainBidClick('${cap.id}', 10)" ${!canAfford10 || isLockedForOtherRole ? 'disabled' : ''} class="py-2 px-1 rounded-lg font-black text-xs ${canAfford10 && !isLockedForOtherRole ? cap.btnClass : 'bg-slate-800 text-slate-600 cursor-not-allowed'}">+₹10</button>
+                                        <div class="grid grid-cols-2 gap-1.5">
+                                            ${isFirstBid ? `
+                                                <button onclick="handleCaptainBidClick('${cap.id}', 0)" ${!canAffordBase || isLockedForOtherRole ? 'disabled' : ''} class="col-span-2 py-2 px-2 rounded-lg font-black text-xs ${canAffordBase && !isLockedForOtherRole ? cap.btnClass : 'bg-slate-800 text-slate-600 cursor-not-allowed'} transition">
+                                                    Bid Base ₹${state.currentBid}
+                                                </button>
+                                            ` : `
+                                                <button onclick="handleCaptainBidClick('${cap.id}', 10)" ${!canAfford10 || isLockedForOtherRole ? 'disabled' : ''} class="col-span-2 py-2 px-2 rounded-lg font-black text-xs ${canAfford10 && !isLockedForOtherRole ? cap.btnClass : 'bg-slate-800 text-slate-600 cursor-not-allowed'} transition">
+                                                    +₹10 (₹${state.currentBid + 10})
+                                                </button>
+                                            `}
+                                            <button onclick="handleCaptainBidClick('${cap.id}', 20)" ${!canAfford20 || isLockedForOtherRole ? 'disabled' : ''} class="py-1.5 px-2 rounded-lg font-bold text-xs ${canAfford20 && !isLockedForOtherRole ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-slate-900 text-slate-600 cursor-not-allowed'} transition">
+                                                +₹20
+                                            </button>
+                                            <button onclick="handleCaptainBidClick('${cap.id}', 50)" ${!canAfford50 || isLockedForOtherRole ? 'disabled' : ''} class="py-1.5 px-2 rounded-lg font-bold text-xs ${canAfford50 && !isLockedForOtherRole ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700' : 'bg-slate-900 text-slate-600 cursor-not-allowed'} transition">
+                                                +₹50
+                                            </button>
+                                            <button onclick="handleCaptainBidClick('${cap.id}', 100)" ${!canAfford100 || isLockedForOtherRole ? 'disabled' : ''} class="col-span-2 py-1.5 px-2 rounded-lg font-bold text-xs ${canAfford100 && !isLockedForOtherRole ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700' : 'bg-slate-900 text-slate-600 cursor-not-allowed'} transition">
+                                                +₹100
+                                            </button>
                                         </div>
                                     </div>
                                 `;
@@ -1956,8 +1911,8 @@
 
                         <!-- Custom Direct Bid -->
                         <div class="mt-3 flex flex-wrap items-center gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
-                            <span class="text-xs font-bold text-slate-400">Custom Bid ₹:</span>
-                            <input type="number" id="customBidInput" min="1" max="1000" step="1" placeholder="e.g. 25" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-amber-400">
+                            <span class="text-xs font-bold text-slate-400">Direct Bid ₹:</span>
+                            <input type="number" id="customBidInput" min="0" max="1000" step="10" placeholder="e.g. 150" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-amber-400">
                             <div class="flex gap-1.5 flex-wrap">
                                 ${state.captains.map(cap => `
                                     <button onclick="handleCustomBid('${cap.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
@@ -1984,9 +1939,6 @@
         }
 
         function renderPlayerList() {
-            const panel = document.getElementById('adminPlayerPoolPanel');
-            if (panel) panel.classList.toggle('hidden', !isAdminUnlocked);
-            if (!isAdminUnlocked) return;
             const searchQuery = document.getElementById('playerSearchInput').value.toLowerCase().trim();
             const container = document.getElementById('playerListContainer');
 
@@ -2035,15 +1987,11 @@
                 return `
                     <div class="p-2.5 rounded-xl bg-slate-900/95 border ${isOnStage ? 'border-amber-400 bg-amber-950/20' : 'border-slate-800 hover:border-slate-700'} flex items-center justify-between gap-2 transition">
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
-                                ${player.photo ? `<img src="${player.photo}" alt="${player.name}" class="w-9 h-9 rounded-lg object-cover border border-slate-700" onerror="this.style.display='none'">` : ''}
-                                <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-black text-amber-300">#${displayNumber}</span>
-                                <span class="font-bold text-sm text-white truncate capitalize">${player.name}</span>
-                                <span class="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-[9px] font-black">${player.category || 'ALL'}</span>
+                                <span class="font-bold text-sm text-white truncate capitalize">${player.name}</span>\n                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">${player.category || "PLAYER"}</span>
                                 ${isOnStage ? '<span class="text-[10px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black">ON STAGE</span>' : ''}
-                            </div></div>
+                            </div>
                             ${player.status === 'sold' && soldCap ? `
                                 <p class="text-[11px] text-emerald-400 font-bold mt-0.5">
                                     Bought by ${soldCap.name} • ₹${player.soldPrice}
@@ -2052,14 +2000,13 @@
                                 <div class="flex items-center gap-1.5 mt-1">
                                     <span class="text-[11px] text-slate-400">Base:</span>
                                     <select onchange="updatePlayerBasePrice('${player.id}', this.value)" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] font-bold text-amber-400">
-                                        ${[0].map(val => `<option value="${val}" ${player.basePrice === val ? 'selected' : '' }>₹${val}</option>`).join('')}
+                                        ${[0, 50, 100, 200, 300, 500].map(val => `<option value="${val}" ${player.basePrice === val ? 'selected' : ''}>₹${val}</option>`).join('')}
                                     </select>
                                 </div>
                             `}
                         </div>
 
                         <div class="flex items-center gap-1.5">
-                            <button onclick="editPlayerDetails('${player.id}')" class="p-1.5 rounded-lg text-sky-300 hover:text-white hover:bg-slate-800 transition" title="Edit name/category/photo"><i class="fa-solid fa-pen text-xs"></i></button>
                             ${player.status !== 'sold' ? `
                                 <button onclick="selectPlayerForAuction('${player.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">
                                     Select
@@ -2118,28 +2065,11 @@
             }).join('');
         }
 
-        function sendComedySticker(emoji, label) {
-            state.comedySticker = { emoji, label, by: myViewerName, at: Date.now() };
-            renderComedySticker();
-            saveState();
-        }
-
-        function renderComedySticker() {
-            const el = document.getElementById('liveComedySticker');
-            if (!el) return;
-            const reaction = state.comedySticker;
-            if (!reaction || !reaction.emoji) {
-                el.innerHTML = '<span class="text-xs text-slate-500">No reactions yet</span>';
-                return;
-            }
-            el.innerHTML = `<div class="sticker-pop flex items-center justify-center gap-3 py-1">
-                <span class="text-5xl leading-none">${reaction.emoji}</span>
-                <span class="text-left"><strong class="block text-sm text-fuchsia-200">${reaction.label || 'Reaction'}</strong>
-                <small class="text-[10px] text-slate-400">By ${reaction.by || 'Viewer'}</small></span>
-            </div>`;
-        }
-
         function renderAll() {
+            const adminPlayerPanel = document.getElementById('adminPlayerPanel');
+            if (adminPlayerPanel) {
+                adminPlayerPanel.classList.toggle('hidden', !isAdminUnlocked);
+            }
             updateRoleHeaderUI();
             renderCaptainsCards();
             renderActiveStage();
@@ -2152,7 +2082,9 @@
         window.onload = function() {
             loadState();
             renderAll();
-            window.initGoogleSheetsLive();
+            if (window.fbModules && !db) {
+                window.initFirebaseMultiplayer();
+            }
         };
     </script>
 </body>
