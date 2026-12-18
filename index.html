@@ -331,15 +331,15 @@
             </div>
 
             <!-- Right 5 Cols: Kiran (Admin) 31-Player Selection List -->
-            <div class="lg:col-span-5 hidden" id="adminPlayerPanel">
+            <div class="lg:col-span-5">
                 <div class="card-glass rounded-3xl p-5 border border-slate-800 flex flex-col h-full max-h-[780px]">
                     <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
                         <div>
                             <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                                 <i class="fa-solid fa-list-check text-amber-400"></i>
-                                <span>Admin Kiran: Player Selection (<span id="totalPlayersCount">42</span>)</span>
+                                <span>Admin Kiran: Player Selection (<span id="totalPlayersCount">31</span>)</span>
                             </h2>
-                            <p class="text-xs text-slate-400">BAT 8 • BOWL 11 • ALL ROUNDERS 23 = TOTAL 42</p>
+                            <p class="text-xs text-slate-400">Select player to send to Live Auction Stage</p>
                         </div>
                         <button onclick="promptResetAuction()" class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-800/60 text-red-300 text-xs font-bold transition" title="Reset All Data">
                             <i class="fa-solid fa-rotate-left"></i> Reset
@@ -436,31 +436,15 @@
         // ==========================================
         // 1. TOURNAMENT DATA & PASSWORDS
         // ==========================================
-        const INITIAL_PLAYERS = [
-            {name:"Karthik", category:"BAT"}, {name:"Uday", category:"BAT"},
-            {name:"Hemanth", category:"BAT"}, {name:"Jaya Kumar", category:"BAT"},
-            {name:"Durga", category:"BAT"}, {name:"Devandra", category:"BAT"},
-            {name:"Vishnnu", category:"BAT"}, {name:"Sai Durga", category:"BAT"},
-
-            {name:"Manoj", category:"BOWL"}, {name:"Bharath Oomi", category:"BOWL"},
-            {name:"Daya", category:"BOWL"}, {name:"Uday Kumar Mari", category:"BOWL"},
-            {name:"Jyothi Kareem", category:"BOWL"}, {name:"Charan", category:"BOWL"},
-            {name:"Naveen", category:"BOWL"}, {name:"Sandeep", category:"BOWL"},
-            {name:"BAvadeep", category:"BOWL"}, {name:"Raju", category:"BOWL"},
-            {name:"Surya", category:"BOWL"},
-
-            {name:"Himesh", category:"ALL ROUNDER"}, {name:"Kiran Kumar B", category:"ALL ROUNDER"},
-            {name:"Mahesh", category:"ALL ROUNDER"}, {name:"Prudhvi", category:"ALL ROUNDER"},
-            {name:"Nabi", category:"ALL ROUNDER"}, {name:"Rohith", category:"ALL ROUNDER"},
-            {name:"Harsha", category:"ALL ROUNDER"}, {name:"Reethu", category:"ALL ROUNDER"},
-            {name:"Kishore", category:"ALL ROUNDER"}, {name:"Girish", category:"ALL ROUNDER"},
-            {name:"Tejovanth", category:"ALL ROUNDER"}, {name:"Kiran M Thala", category:"ALL ROUNDER"},
-            {name:"Kiran Kumar K", category:"ALL ROUNDER"}, {name:"Balaji", category:"ALL ROUNDER"},
-            {name:"Shareef", category:"ALL ROUNDER"}, {name:"Ajith", category:"ALL ROUNDER"},
-            {name:"Ranjith", category:"ALL ROUNDER"}, {name:"Naveen", category:"ALL ROUNDER"},
-            {name:"Sanjay", category:"ALL ROUNDER"}, {name:"Bharath", category:"ALL ROUNDER"},
-            {name:"Venu", category:"ALL ROUNDER"}, {name:"Reddy", category:"ALL ROUNDER"},
-            {name:"Loki", category:"ALL ROUNDER"}
+        const INITIAL_PLAYER_NAMES = [
+            "Kiran Kumar thala", "prudhvi", "mahesh", "Kiran Kumar laggu",
+            "Sandeep", "Nabi", "kiran Kumar B", "Karthik",
+            "Sai Durga", "Uday", "Hemanth", "Dev",
+            "Balaji", "Rohith", "sugar", "durgi",
+            "Venu", "China Pollard", "Ommi", "Charan",
+            "Kareem", "Sanjay", "dhaya", "Reddy",
+            "pavan", "Abbu", "thulasi", "Nani",
+            "deppu mummy", "Yogi", "brami"
         ];
         const ADMIN_PASSWORD = '56';
 
@@ -546,11 +530,10 @@
         let isApplyingRemoteUpdate = false;
 
         function createDefaultPlayers() {
-            return INITIAL_PLAYERS.map((item, idx) => ({
+            return INITIAL_PLAYER_NAMES.map((name, idx) => ({
                 id: 'p_' + (idx + 1),
                 watchNum: idx + 1,
-                name: item.name,
-                category: item.category,
+                name: name,
                 basePrice: 50,
                 status: 'available',
                 soldTo: null,
@@ -674,17 +657,7 @@
                 const data = snap.data();
                 isApplyingRemoteUpdate = true;
                 if (data.captains) state.captains = data.captains;
-                if (data.players) {
-                    const oldByName = new Map(data.players.map(p => [String(p.name || '').toLowerCase(), p]));
-                    state.players = INITIAL_PLAYERS.map((item, idx) => {
-                        const old = oldByName.get(item.name.toLowerCase());
-                        return old ? { ...old, category: item.category, watchNum: idx + 1 } : {
-                            id: 'p_' + (idx + 1), watchNum: idx + 1, name: item.name,
-                            category: item.category, basePrice: 50, status: 'available',
-                            soldTo: null, soldPrice: 0
-                        };
-                    });
-                }
+                if (data.players) state.players = ensurePlayerWatchNumbers(data.players);
                 state.activePlayerId = data.activePlayerId || null;
                 state.currentBid = data.currentBid || 0;
                 state.highestBidderId = data.highestBidderId || null;
@@ -1186,53 +1159,6 @@
         // ==========================================
         // 5. ADMIN SELECTION & CAPTAIN BIDDING FLOW
         // ==========================================
-        let lastVoicePlayerId = null;
-        let teluguFemaleVoice = null;
-
-        function findTeluguFemaleVoice() {
-            if (!('speechSynthesis' in window)) return null;
-            const voices = window.speechSynthesis.getVoices() || [];
-            const teluguVoices = voices.filter(v => /^te(-|_)/i.test(v.lang) || /telugu/i.test(v.name));
-            // Prefer a female-sounding Telugu voice when the device/browser provides one.
-            return teluguVoices.find(v => /female|woman|heera|kalpana|lekha|swara|priya/i.test(v.name))
-                || teluguVoices[0]
-                || voices.find(v => /female|woman/i.test(v.name) && /^en/i.test(v.lang))
-                || null;
-        }
-
-        if ('speechSynthesis' in window) {
-            teluguFemaleVoice = findTeluguFemaleVoice();
-            window.speechSynthesis.onvoiceschanged = () => {
-                teluguFemaleVoice = findTeluguFemaleVoice();
-            };
-        }
-
-        function speakTeluguCommentary(message) {
-            if (!('speechSynthesis' in window) || !message) return;
-            try {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(message);
-                teluguFemaleVoice = teluguFemaleVoice || findTeluguFemaleVoice();
-                if (teluguFemaleVoice) {
-                    utterance.voice = teluguFemaleVoice;
-                    utterance.lang = teluguFemaleVoice.lang || 'te-IN';
-                } else {
-                    utterance.lang = 'te-IN';
-                }
-                utterance.rate = 0.88;
-                utterance.pitch = 1.18;
-                utterance.volume = 1;
-                window.speechSynthesis.speak(utterance);
-            } catch (e) {
-                console.warn("Telugu voice commentary unavailable", e);
-            }
-        }
-
-        function announceAuctionPlayer(player) {
-            if (!player) return;
-            speakTeluguCommentary("ఇప్పుడు వేలం పాటకు వస్తున్న ఆటగాడు " + player.name + ". బేస్ ప్రైస్ " + player.basePrice + " రూపాయలు. కెప్టెన్లు బిడ్డింగ్ ప్రారంభించండి.");
-        }
-
         function selectPlayerForAuction(playerId) {
             requireAdmin(() => {
                 const player = state.players.find(p => p.id === playerId);
@@ -1338,7 +1264,6 @@
                 amount: newBid
             });
 
-            speakTeluguCommentary("కెప్టెన్ " + captain.name + " " + newBid + " రూపాయలకు బిడ్ చేశారు. ఇంకెవరైనా ఎక్కువ బిడ్ చేస్తారా?");
             playSound('bid');
             if (document.getElementById('autoResetTimerCheckbox').checked) {
                 resetTimer(true);
@@ -1379,7 +1304,6 @@
                 state.highestBidderId = cap.id;
                 state.bidHistory.unshift({ captainName: cap.name, amount: val });
                 input.value = '';
-                speakTeluguCommentary("కెప్టెన్ " + cap.name + " " + val + " రూపాయలకు బిడ్ చేశారు. ఇంకెవరైనా ఎక్కువ బిడ్ చేస్తారా?");
                 playSound('bid');
                 if (document.getElementById('autoResetTimerCheckbox').checked) resetTimer(true);
                 saveState();
@@ -1419,7 +1343,6 @@
                 player.soldTo = captain.id;
                 player.soldPrice = state.currentBid;
 
-                speakTeluguCommentary("సోల్డ్! " + player.name + " కెప్టెన్ " + captain.name + " జట్టుకు " + state.currentBid + " రూపాయలకు అమ్ముడయ్యారు. శుభాకాంక్షలు!");
                 playSound('sold');
                 pauseTimer(false);
                 showToast(`🔨 SOLD! ${player.name} added to Captain ${captain.name}'s squad for ₹${state.currentBid}!`, "success");
@@ -1444,7 +1367,6 @@
                 player.soldTo = null;
                 player.soldPrice = 0;
 
-                speakTeluguCommentary(player.name + " అమ్ముడుపోలేదు. ఈ ఆటగాడు అన్ సోల్డ్.");
                 playSound('unsold');
                 pauseTimer(false);
                 showToast(`${player.name} marked UNSOLD (Can re-auction at ₹0 later).`, "info");
@@ -1587,7 +1509,7 @@
             requireAdmin(() => {
                 showConfirm(
                     "Reset Entire Auction?",
-                    "This will reset all purses back to ₹1,000 for Giri, Kartik, and Sai and move all 42 players back to Watching List.",
+                    "This will reset all purses back to ₹1,000 for Giri, Kartik, and Sai and move all 31 players back to Watching List.",
                     () => {
                         pauseTimer(true);
                         timeLeft = 60;
@@ -1989,7 +1911,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5">
                                 <span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-black text-amber-300">#${displayNumber}</span>
-                                <span class="font-bold text-sm text-white truncate capitalize">${player.name}</span>\n                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">${player.category || "PLAYER"}</span>
+                                <span class="font-bold text-sm text-white truncate capitalize">${player.name}</span>
                                 ${isOnStage ? '<span class="text-[10px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black">ON STAGE</span>' : ''}
                             </div>
                             ${player.status === 'sold' && soldCap ? `
@@ -2066,10 +1988,6 @@
         }
 
         function renderAll() {
-            const adminPlayerPanel = document.getElementById('adminPlayerPanel');
-            if (adminPlayerPanel) {
-                adminPlayerPanel.classList.toggle('hidden', !isAdminUnlocked);
-            }
             updateRoleHeaderUI();
             renderCaptainsCards();
             renderActiveStage();
